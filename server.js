@@ -15,7 +15,8 @@ const pino = require("pino");
 // ── Env ───────────────────────────────────────────────────
 const PORT          = Number(process.env.PORT || 3000);
 const HOST          = process.env.HOST || "0.0.0.0";
-const BOT_API_URL   = process.env.BOT_API_URL || "http://127.0.0.1:4000";
+// Ensure we strip trailing slashes from the bot URL
+const BOT_API_URL   = (process.env.BOT_API_URL || "http://127.0.0.1:4000").replace(/\/+$/, "");
 const INTERNAL_KEY  = process.env.INTERNAL_API_KEY;
 const PAIR_API_KEY  = process.env.PAIR_API_KEY || "";
 const RATE_LIMIT_MS = Number(process.env.RATE_LIMIT_MS || 60_000);
